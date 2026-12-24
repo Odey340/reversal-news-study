@@ -1,0 +1,8 @@
+pyproject.toml
+src/revnews/__init__.py
+src/revnews/config.py
+src/revnews/membership.py
+src/revnews.egg-info/PKG-INFO
+src/revnews.egg-info/SOURCES.txt
+src/revnews.egg-info/dependency_links.txt
+src/revnews.egg-info/top_level.txt

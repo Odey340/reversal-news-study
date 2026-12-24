@@ -43,3 +43,19 @@ forward-looking news flag (+4 trading days, diagnostic only, not tradable).
 
 ## Deviations
 Any change after this commit is dated and listed here.
+
+**2026-12-24, before any signal or portfolio return was computed**
+1. *Source and start date.* Yahoo alone covered 52% of member-days in 2005 and passed 85% only from
+   2019. Prices now come from the `Johnbrick123/sp500-data` December 2026 snapshot, which recovers delisted names.
+   Its rows copied from CRSP are discarded because no permission to redistribute them is shown.
+   What remains passes 85% from 2007, so **development is 2007-2020**.
+2. *Unknown news.* A stock is eligible only if it filed at least two 8-Ks in the previous 365 days;
+   otherwise its news status is unknown (failed company match, or a bank filing with the FDIC).
+3. *H1 gap.* Both groups trade only on signal days when both have 10 names on each side.
+   Standalone group results use each group's own rule.
+4. *VIX state* on return day d uses the VIX close on d-1 against its median since 2004.
+5. *Move matching.* Each news stock in an extreme quintile is paired with the no-news stock of closest
+   move in the same quintile and day; the difference in 5-day forward return is averaged by day.
+6. *Regression controls:* 60-day volatility and log 21-day dollar volume. Variables are winsorized
+   at 1%/99% and standardized each day.
+7. *Subperiods* become 2007, 2008-09, 2010-15 and 2016-20.
