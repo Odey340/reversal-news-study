@@ -1,0 +1,32 @@
+1. rerun against saved daily returns, largest difference 5.0e-09
+2. separate pandas recomputation of single tranches (5-day P&L)
+   2021-01-19 engine -0.019782 pandas -0.019782 names 78/75
+   2022-01-28 engine -0.023591 pandas -0.023591 names 52/62
+   2023-03-13 engine -0.001603 pandas -0.001603 names 67/83
+   2024-05-21 engine -0.008739 pandas -0.008739 names 66/74
+   2025-08-04 engine -0.014904 pandas -0.014904 names 42/45
+3. one-day moves over 40%
+   2022-02-28 EPAM  -0.457 next day +0.017
+   2022-11-01 ABMD  +0.499 next day -0.011
+   2023-03-09 SIVB  -0.604 next day +0.000
+   2023-03-13 FRC   -0.618 next day +0.270
+   2023-03-20 FRC   -0.471 next day +0.295
+   2023-04-25 FRC   -0.494 next day -0.298
+   2023-04-28 FRC   -0.433 next day +0.000
+   2023-05-03 FRC   -0.905 next day -0.047
+   2024-04-11 GL    -0.531 next day +0.202
+   2024-07-26 DXCM  -0.407 next day +0.054
+   2025-07-02 CNC   -0.404 next day -0.014
+   2025-10-29 FISV  -0.440 next day -0.077
+4. holdout minus development mean, % a year (post hoc)
+   no_news: -7.0 (t -1.35)
+   news: -6.3 (t -1.17)
+   gap: +0.5 (t +0.13)
+5. gross return by calendar year, % (post hoc)
+      no_news  news   gap
+date                     
+2021      6.5  -2.8  10.4
+2022      9.2   8.6   2.9
+2023     -6.1 -13.8   8.8
+2024      5.5   3.4   1.0
+2025     -4.0   3.1  -4.3

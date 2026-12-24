@@ -1,11 +1,15 @@
 # Does short-term reversal depend on news?
 
 When an S&P 500 stock moves sharply against its industry, does the move reverse more if the company filed no
-8-K? I tested this on 2007-2020 daily data with trading costs. **The 2021-2025 holdout has not been run yet.**
+8-K? I tested this on 2007-2020 daily data with trading costs, froze the code (tag `frozen-v1`), then ran
+2021-2025 once. **The answer is not reliably, and not enough to trade.**
 
-- No-news reversal earned 9.3% a year before costs (t = 2.9), breaks even at 5.3 bps per trade, and loses 8.0% a year at 10 bps.
-- The no-news minus news gap is 3.2% a year, but the pre-registered test does not reject zero (t = 1.57).
-- The gap does not widen when the VIX is high.
+| | 2007-2020 | 2021-2025 holdout |
+|---|---|---|
+| No-news reversal, before costs | +9.3% a year (t = 2.9) | +2.2% (t = 0.5) |
+| No-news minus news (main test) | +3.2% (t = 1.6) | +3.8% (t = 1.1) |
+| Break-even cost per trade | 5.3 bps | 1.3 bps |
+| No-news reversal after 10 bps | -8.0% | -14.9% |
 
 Read the [two-page report](report/report.pdf), the [rules set in advance](PREREGISTRATION.md) and
 [every robustness variant](results/dev_robustness.csv).
@@ -19,7 +23,8 @@ Read the [two-page report](report/report.pdf), the [rules set in advance](PREREG
     pytest
 
 The first run spends several minutes on SEC downloads because of the rate limit; everything is cached after that.
-`python -m revnews.study --holdout` runs the main specification on 2021-2025 and refuses to run twice.
+`python -m revnews.study --holdout` ran the main specification on 2021-2025 and refuses to run again while its output exists.
+`python -m revnews.verify --holdout` checks that saved output.
 
 ## Where things are
 

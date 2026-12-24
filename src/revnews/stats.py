@@ -28,3 +28,9 @@ def summary(r):
     curve = np.cumsum(r)
     return {"ann_ret": m * 252, "ann_vol": r.std() * 252 ** .5, "sharpe": m / r.std() * 252 ** .5,
             "t": t, "p": p, "max_dd": (np.maximum.accumulate(np.r_[0, curve])[1:] - curve).max()}
+
+
+def mean_change(a, b):
+    """Annualized change in mean daily return from sample a to later sample b, and its t-statistic."""
+    (ma, ta, _), (mb, tb, _) = nw(np.asarray(a)), nw(np.asarray(b))
+    return (mb - ma) * 252, (mb - ma) / np.hypot(ma / ta, mb / tb)

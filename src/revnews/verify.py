@@ -1,10 +1,12 @@
-"""Independent checks on development data: separate code path, bad prints, shuffled signals."""
+"""Independent checks: separate code path, bad prints, shuffled signals. `--holdout` checks the saved holdout run."""
+import sys
+
 import numpy as np
 import pandas as pd
 
 from . import engine as E
-from .config import RAW
-from .stats import nw
+from .config import RAW, RESULTS
+from .stats import mean_change, nw
 from .study import load_panel, run
 
 
@@ -65,5 +67,33 @@ def main():
     print("   ", np.round(ts, 1).tolist(), "sd", round(float(np.std(ts)), 2))
 
 
+def check_holdout():
+    """Added after the holdout run. Checks the saved output; no new specification is run."""
+    p = load_panel(True)
+    out, aux = run(p)
+    d = pd.read_csv(RESULTS / "holdout_daily.csv", index_col=0, parse_dates=True)
+    v = pd.read_csv(RESULTS / "dev_daily.csv", index_col=0, parse_dates=True)
+    gap = max(np.abs(out["no_news"][0] - d.no_news).max(), np.abs(out["gap"] - d.gap).max())
+    print(f"1. rerun against saved daily returns, largest difference {gap:.1e}")
+    assert gap < 1e-7
+    print("2. separate pandas recomputation of single tranches (5-day P&L)")
+    for t in (160, 420, 700, 1000, 1300):
+        w = np.zeros_like(aux["w"]["no_news"]); w[t] = aux["w"]["no_news"][t]
+        eng = E.backtest(w, p["px"])[0].sum() * 5
+        ref, a, b, _ = recompute_tranche(p, aux, t)
+        print(f"   {p['days'][t].date()} engine {eng:+.6f} pandas {ref:+.6f} names {a}/{b}")
+        assert abs(eng - ref) < 1e-9
+    r = E.formation_return(p["px"], 1)
+    print("3. one-day moves over 40%")
+    for i, j in np.argwhere(p["sample"][:, None] & p["member"] & (np.abs(np.nan_to_num(r)) > .4)):
+        print(f"   {p['days'][i].date()} {p['ticks'][j]:5} {r[i, j]:+.3f} next day {r[i + 1, j]:+.3f}")
+    print("4. holdout minus development mean, % a year (post hoc)")
+    for c in ("no_news", "news", "gap"):
+        diff, t = mean_change(v[c], d[c])
+        print(f"   {c}: {diff * 100:+.1f} (t {t:+.2f})")
+    print("5. gross return by calendar year, % (post hoc)")
+    print((d[["no_news", "news", "gap"]].groupby(d.index.year).sum() * 100).round(1).to_string())
+
+
 if __name__ == "__main__":
-    main()
+    check_holdout() if "--holdout" in sys.argv else main()
