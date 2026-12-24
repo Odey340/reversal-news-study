@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Does short-term reversal depend on news?</title>
+<style>
+@page{size:Letter;margin:.7in .8in}
+body{font:10pt/1.42 "Segoe UI",Arial,sans-serif;color:#191919;max-width:7in;margin:auto}
+h1{font-size:17pt;line-height:1.2;margin:0 0 4pt}h2{font-size:11.5pt;margin:11pt 0 3pt}p{margin:0 0 6pt}
+img{width:100%;margin:4pt 0}table{border-collapse:collapse;width:100%;margin:4pt 0 8pt}
+td,th{border-bottom:1px solid #ddd;padding:3pt 6pt 3pt 0;text-align:left;vertical-align:top}
+span,.draft{color:#666}.draft{font-style:italic}ul{margin:0 0 6pt;padding-left:14pt}li{margin-bottom:2pt}
+</style>
+<h1>Short-term reversal in large US stocks: real before costs, gone after them</h1>
+<p class=draft>Draft: the 2021-2025 holdout has not been run.</p>
+<p><b>Question.</b> When a stock moves sharply relative to its industry, does the move reverse more if the company
+filed no news? <b>Answer, 2007-2020.</b> Buying recent losers and shorting recent winners among S&amp;P 500 stocks with no
+8-K filing earned 9.3% a year before costs (t = 2.9). It breaks even at 5.3 basis points per trade and loses
+8.0% a year at 10. The gap between no-news and news stocks has the predicted sign, 3.2% a year, but the
+pre-registered test does not reject zero (t = 1.57, p = 0.12).</p>
+<img src="figure.png" alt="Three charts for 2007-2020: cumulative return by news group, return after costs by cost level, and the gap by VIX level">
+<table><tr><th>Main specification<th>Development 2007-2020<th>Holdout 2021-2025<tr><td>No-news reversal, before costs<td>+9.3% <span>(t +2.9)</span><td>not yet run<tr><td>News reversal, before costs<td>+6.0% <span>(t +1.7)</span><td>not yet run<tr><td><b>H1: gap</b><td>+3.2% <span>(t +1.6)</span><td>not yet run<tr><td>No-news break-even cost<td>5.3 bps<td>not yet run<tr><td>No-news after 5 bps<td>+0.6% <span>(t +0.2)</span><td>not yet run<tr><td><b>H3: no-news after 10 bps</b><td>-8.0% <span>(t -2.5)</span><td>not yet run<tr><td>No-news after 20 bps<td>-25.3% <span>(t -8.0)</span><td>not yet run</table>
+<p><span>Returns are per $1 long and $1 short. t-statistics are Newey-West with 10 lags.</span></p>
+
+<h2>Why it might work</h2>
+<p>If a price falls because someone needed to sell quickly, buyers who step in should be paid as it recovers. If it falls
+because the company is worth less, there is nothing to recover. Nagel (2012) reads reversal returns as pay for providing
+liquidity and links them to the VIX. Da, Liu and Schaumburg (2014) find that moves unexplained by fundamentals reverse
+more, and Chan (2003) finds reversal after large moves without headlines. This study applies the idea to large stocks with a free,
+timestamped news flag. It is a replication with a new flag and a cost analysis, not a new effect.</p>
+
+<h2>Design</h2>
+<ul><li><b>Signal.</b> At each close, the stock's 5-day return less the average of its industry peers, with the sign flipped.
+Stocks are S&amp;P 500 members that day, priced above $5.</li>
+<li><b>News.</b> Any 8-K accepted by the SEC in the same five days. Filings after the close count for the next day.</li>
+<li><b>Portfolio.</b> Buy the bottom fifth, short the top fifth, split by news. Enter one day after the signal, hold five days,
+with five overlapping portfolios. Costs apply to every dollar traded, about $3.4 a week.</li>
+<li><b>Discipline.</b> Hypotheses, tests and robustness checks were committed before any strategy return was computed, and later changes are logged.</li></ul>
+
+<h2>What the evidence says</h2>
+<p><b>H1, no-news moves reverse more: not established.</b> The main gap has a 95% interval of -0.7% to 7.3% a year. Two
+secondary tests are more favorable. News moves are larger (5.4% against 4.0% on average), and pairing stocks with
+similar moves gives a gap of 14 bps over five days (t = 2.6). In daily cross-sectional regressions with volatility and
+trading-volume controls, one standard deviation of signal predicts 5.6 bps, reduced by 3.6 bps when there is news (t = -3.1). I treat these as
+suggestive, because the test I committed to is the main one. Across 15 listed variants the gap is positive in 14
+and significant at 5% in 3.</p>
+<p><b>H2, the gap widens with the VIX: no.</b> It is 2.2% a year when the VIX is high and 4.4% when it is low
+(difference t = -0.5).</p>
+<p><b>H3, profit survives 10 bps: rejected.</b> No variant of the no-news strategy breaks even above 7.5 bps. The gross
+return also leans on a few days: without its ten best, it falls to 5.4% a year (t = 1.8).</p>
+
+<h2>What could be wrong</h2>
+<ul><li><b>Missing stocks.</b> Prices with known news status cover 85% of index member-days in 2007 and 99% by 2013. The 90 removed members with no
+price include Lehman, Washington Mutual and Wachovia. If a quarter of them had sat in the long book and lost 60%, the gross return would be 7.8%.</li>
+<li><b>The news flag is incomplete.</b> Companies often have four business days to file, and 8-Ks miss analyst changes and
+press stories, so some "no-news" moves had news. This probably shrinks the measured gap.</li>
+<li><b>Data source.</b> Prices are a community dataset. Its daily returns agree with a separate Yahoo download on 99.99% of
+2.1 million overlapping rows, but delisted names have no such check. Industry codes are current, not historical.</li>
+<li><b>Costs are simple.</b> One flat rate per trade, with no borrow fees or market impact, so real results would be worse.</li></ul>
+
+<h2>What I would do next</h2>
+<p>The signal is too small to trade alone but may help time trades a fund already wants to make. I would test that use, replace the
+8-K flag with timestamped news, and repeat the study on CRSP data with historical industry codes.</p>
+<p><span>References: Chan, <i>J. Financial Economics</i> 70(2), 2003. Da, Liu and Schaumburg, <i>Management Science</i> 60(3), 2014.
+Nagel, <i>Review of Financial Studies</i> 25(7), 2012.</span></p></html>

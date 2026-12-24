@@ -21,7 +21,7 @@ def coverage_table():
 if __name__ == "__main__":
     c = coverage_table()
     t = c.groupby("year").ok.agg(["mean", "size"])
-    t.to_csv(RESULTS / "coverage.csv")
+    t.to_csv(RESULTS / "coverage_yahoo_only.csv")
     print(t.round(3).to_string())
     print(c[~c.ok].groupby("reason").size())
     m = c[~c.ok & ~c.reason.isin(["acquired", "bankruptcy"])].groupby(["ticker", "reason"]).size()
